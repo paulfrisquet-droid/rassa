@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <title>Pour Sarra — Sunshine Birthday</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8f5;
+      --soft-pink: #f9e6e6;
+      --rose: #f28ab2;
+      --rose-dark: #c85a7a;
+      --text: #5a3e3e;
+      --muted: #a67c7c;
+      --panel: rgba(255, 248, 245, 0.95);
+      --shadow: 0 12px 30px rgba(242, 138, 178, 0.25);
+      --radius: 28px;
+      --accent-gradient: linear-gradient(135deg, #f28ab2, #f9a1b0);
+      --button-gradient: linear-gradient(135deg, #f9a1b0, #c85a7a);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe6ea 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      margin: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      transition: background 0.3s ease;
+    }
+
+    header:hover {
+      background: #ffe6ea;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 14px rgba(242, 138, 178, 0.4);
+      color: white;
+      user-select: none;
+      transform: rotate(-5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .badge:hover {
+      transform: rotate(0deg) scale(1.1);
+      box-shadow: 0 8px 20px rgba(242, 138, 178, 0.6);
+    }
+
+    .brand div {
+      user-select: none;
+    }
+
+    .brand div > div:first-child {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--rose-dark);
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 3px rgba(255 255 255 / 0.7);
+    }
+
+    .brand div > div:last-child {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      font-style: italic;
+      color: var(--rose-dark);
+    }
+
+    main {
+      flex: 1;
+      max-width: 520px;
+      margin: 0 auto 60px;
+      padding: 24px 20px 40px;
+      width: 100%;
+      user-select: none;
+    }
+
+    .card {
+      background: var(--panel);
+      padding: 36px 28px 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      border: 1px solid rgba(255, 230, 235, 0.8);
+      transition: box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      box-shadow: 0 20px 50px rgba(242, 138, 178, 0.4);
+    }
+
+    h1 {
+      font-family: "DM Serif Display", serif;
+      font-size: 2.6rem;
+      margin: 14px 0 28px;
+      color: var(--rose-dark);
+      line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(242, 138, 178, 0.3);
+      user-select: text;
+    }
+
+    .banana-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 30px auto 40px;
+      filter: drop-shadow(0 6px 8px rgba(242, 138, 178, 0.3));
+      transition: transform 0.4s ease;
+      cursor: default;
+      user-select: none;
+    }
+
+    .banana-container:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .banana-core {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 30%, #fff0f3, #f28ab2);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+      box-shadow: 0 25px 50px rgba(242, 138, 178, 0.3);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      user-select: none;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(200, 70, 110, 0.7);
+    }
+
+    .message-box {
+      min-height: 140px;
+      margin: 24px 0 36px;
+      padding: 20px 24px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-dark);
+      background: var(--soft-pink);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(242, 138, 178, 0.15);
+      font-style: italic;
+      user-select: text;
+      transition: opacity 0.4s ease;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #f9d7df;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(255 255 255 / 0.7);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--rose);
+      width: 0%;
+      transition: width 0.5s ease;
+      box-shadow: 0 0 8px var(--rose);
+      border-radius: 12px;
+    }
+
+    #button-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 10px;
+      height: 56px;
+    }
+
+    .btn-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      border: none;
+      border-radius: 24px;
+      font-weight: 900;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(242, 138, 178, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.3s ease;
+      user-select: none;
+      letter-spacing: 0.05em;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--button-gradient);
+      z-index: 3;
+    }
+
+    .btn-main:hover {
+      transform: scale(1.05);
+      box-shadow: 0 14px 40px rgba(242, 138, 178, 0.6);
+    }
+
+    .btn-main:active {
+      transform: scale(0.95);
+      box-shadow: 0 6px 20px rgba(242, 138, 178, 0.3);
+    }
+
+    .btn-main:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    #counter-text {
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      user-select: none;
+      text-align: center;
+      letter-spacing: 0.05em;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* SoundCloud player container */
+    #player-container {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Style pour iframe SoundCloud */
+    iframe#sc-player {
+      width: 100%;
+      height: 166px;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(242, 138, 178, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="badge" aria-label="Banana emoji">🍌</div>
+      <div>
+        <div>Sarra Sunshine</div>
+        <div>Birthday Edition</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" role="main" aria-label="Birthday surprise card">
+      <div style="font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15em; color: var(--rose-dark); margin-bottom: 14px;">Exclusif pour toi</div>
+      <h1>Joyeux Anniversaire Sarra ! ☀️</h1>
+      
+      <div class="banana-container" aria-hidden="true">
+        <div class="banana-core" id="banana">🍌</div>
+      </div>
+
+      <div class="progress-bar" aria-label="Progression de la surprise">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <div class="message-box" id="text-display" aria-live="polite" aria-atomic="true">
+        Prête pour ta dose de vitamines et de bonheur ?
+      </div>
+
+      <div id="button-container" aria-label="Bouton d'action">
+        <button class="btn-main" id="action-btn" aria-controls="text-display" aria-expanded="false" aria-label="Commencer la surprise">
+          Commencer la musique et la surprise
+        </button>
+      </div>
+
+      <div id="counter-text">0 / 16</div>
+
+      <!-- Lecteur SoundCloud -->
+      <div id="player-container">
+        <iframe id="sc-player" scrolling="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2077071684&color=%23c65ed1&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
+        </iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Fait avec ✨ pour une personne radieuse.
+  </footer>
+
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script>
+    const messages = [
+      "Tu es une personne solaire qui illumine tout sur son passage. ☀️",
+      "Ton rire est probablement le plus beau son du monde. 🎶",
+      "Ne change jamais, car tu es parfaite exactement comme ça. ✨",
+      "Que cette année soit remplie de bananes et de succès ! 🍌",
+      "Tu mérites tout le bonheur de l'univers (et même un peu plus). 🌌",
+      "Merci d'être l'amie incroyable que tu es. 💛",
+      "Chaque jour est plus beau quand on croise ton chemin. 🌸",
+      "Prépare-toi, cette année va être TA meilleure année. 🚀",
+      "Une dose massive de tendresse pour ta journée spéciale. 🤗",
+      "Tu es plus précieuse qu'un trésor (et plus douce qu'un gâteau). 🍰",
+      "Garde toujours cette étincelle qui fait de toi quelqu'un d'unique. ✨",
+      "Que tes rêves les plus fous deviennent réalité cette année. 🌟",
+      "Tu es une source d'inspiration pour tous ceux qui te connaissent. 💫",
+      "Reste toujours aussi lumineuse et pleine de vie. 🌞",
+      "Cette journée est la tienne, profite-en à fond ! 🎉",
+      "Sarra, Il y a tant de choses que je veux te dire, et cette fois avec tout le courage du monde... Sache que tu es une lumière forte et précieuse dans ma vie, un secret que je porte avec fierté et admiration. Peut-être qu’un jour, tu comprendras à quel point tu comptes pour moi, mais pour l’instant, laisse ce message être le début d’un sentiment qui ne s’effacera jamais. Avec tout mon courage, et surtout tout mon cœur. 💖"
+    ];
+
+    let currentIndex = 0;
+    const textDisplay = document.getElementById('text-display');
+    const progressFill = document.getElementById('progress');
+    const counterText = document.getElementById('counter-text');
+    const actionBtn = document.getElementById('action-btn');
+    const banana = document.getElementById('banana');
+
+    // SoundCloud player setup
+    const iframeElement = document.getElementById('sc-player');
+    const widget = SC.Widget(iframeElement);
+
+    // Fonction pour animer la banane
+    function bounceBanana() {
+      banana.classList.add('bounce');
+      setTimeout(() => banana.classList.remove('bounce'), 280);
+    }
+
+    // Fonction pour afficher un message avec effet fondu
+    function updateMessage(message) {
+      textDisplay.style.opacity = '0';
+      setTimeout(() => {
+        textDisplay.textContent = message;
+        textDisplay.style.opacity = '1';
+      }, 250);
+    }
+
+    // Gestion du bouton unique pour lancer musique + messages
+    actionBtn.addEventListener('click', () => {
+      if (currentIndex === 0) {
+        // Premier clic : lancer la musique et afficher premier message
+        widget.play();
+        updateMessage(messages[currentIndex]);
+        currentIndex++;
+        progressFill.style.width = ((currentIndex / messages.length) * 100) + '%';
+        counterText.textContent = `${currentIndex} / ${messages.length}`;
+        actionBtn.textContent = "Afficher le message suivant";
+        bounceBanana();
+      } else if (currentIndex < messages.length) {
+        // Clics suivants : afficher messages suivants
+        updateMessage(messages[currentIndex]);
+        currentIndex++;
+        progressFill.style.width = ((currentIndex / messages.length) * 100) + '%';
+        counterText.textContent = `${currentIndex} / ${messages.length}`;
+        bounceBanana();
+
+        if (currentIndex === messages.length) {
+          actionBtn.textContent = "Surprise terminée 🎉";
+          actionBtn.disabled = true;
+        }
+      }
+      actionBtn.setAttribute('aria-expanded', 'true');
+    });
+  </script>
+
+</body>
+</html>
